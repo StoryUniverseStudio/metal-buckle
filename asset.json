@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "metal-buckle",
+  "title": "Metal buckle",
+  "description": "An adjustable forged buckle for Blender, for belts, saddles, harness and bags.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/metal-buckle",
+  "tags": [
+    "buckle",
+    "hardware",
+    "harness",
+    "iron",
+    "metalwork",
+    "saddlery"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "build": {
+      "StoryUniverseStudio/metal-bar": "1.0.2"
+    }
+  }
+}
