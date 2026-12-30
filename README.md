@@ -12,6 +12,14 @@ An adjustable forged buckle for Blender, for belts, saddles, harness and bags.
 
 ## Quick start
 
+The adjustable file links to [Metal bar](https://github.com/StoryUniverseStudio/metal-bar). This gets everything, at the right versions:
+
+```
+git clone https://github.com/StoryUniverseStudio/asset-format
+git clone https://github.com/StoryUniverseStudio/metal-buckle
+python3 asset-format/asset_tool.py fetch metal-buckle
+```
+
 1. **For an adjustable one,** open `Metal buckle.blend`, or append the **Metal buckle** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
 2. **For a ready-made one,** append it from the Hero, Standard or Background file.
 3. Replace the placeholder material. The pictures here show [Forged iron](https://github.com/StoryUniverseStudio/forged-iron).
@@ -69,7 +77,7 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 
 ## Rebuilding it
 
-The scripts that make these files are in `source`. They need [Metal bar](https://github.com/StoryUniverseStudio/metal-bar) in a folder beside this one, which `python3 asset-format/asset_tool.py fetch metal-buckle --build` gets. The finished files don't. From this folder, run:
+The scripts that make these files are in `source`. They need [Metal bar](https://github.com/StoryUniverseStudio/metal-bar) in a folder beside this one, which `python3 asset-format/asset_tool.py fetch metal-buckle --build` gets. So does the adjustable file, but the ready-made ones don't. From this folder, run:
 
 ```
 blender -b --factory-startup --python-exit-code 1 -P source/build.py
@@ -103,4 +111,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** the adjustable file links to its part instead of holding a copy, so it needs its folder beside it. The shapes and settings are the same
 - **1.0.0:** first version

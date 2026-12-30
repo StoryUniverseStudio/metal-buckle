@@ -1,28 +1,156 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
   "schema": 1,
   "name": "metal-buckle",
   "title": "Metal buckle",
   "description": "An adjustable forged buckle for Blender, for belts, saddles, harness and bags.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/metal-buckle",
-  "tags": [
-    "buckle",
-    "hardware",
-    "harness",
-    "iron",
-    "metalwork",
-    "saddlery"
-  ],
+  "tags": ["buckle", "hardware", "harness", "iron", "metalwork", "saddlery"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
-  "dependencies": {
-    "build": {
-      "StoryUniverseStudio/metal-bar": "1.0.2"
-    }
+  "blender": {"tested": "5.3"},
+  "dependencies": {"open": {"StoryUniverseStudio/metal-bar": "1.0.2"}, "build": {"StoryUniverseStudio/metal-bar": "1.0.2"}},
+  "interface": {
+    "offers": [
+      {
+        "name": "Metal buckle",
+        "kind": "node_group",
+        "file": "Metal buckle.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Strap width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.028,
+            "min": 0.004,
+            "max": 1.0,
+            "description": "The widest strap that fits through, along Y"
+          },
+          {
+            "name": "Length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.032,
+            "min": 0.006,
+            "max": 1.0,
+            "description": "Along the strap, between the middles of the two bars"
+          },
+          {"name": "Bar width", "type": "number", "unit": "m", "default": 0.0045, "min": 0.001, "max": 0.1},
+          {
+            "name": "Squareness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "0 is oval, 1 is almost a rectangle"
+          },
+          {"name": "Flatness", "type": "number", "unit": "factor", "default": 0.15, "min": 0.0, "max": 0.8},
+          {"name": "Tongue width", "type": "number", "unit": "m", "default": 0.0036, "min": 0.0008, "max": 0.1},
+          {
+            "name": "Overhang",
+            "type": "number",
+            "unit": "m",
+            "default": 0.002,
+            "min": 0.0,
+            "max": 0.1,
+            "description": "How far it reaches past the front bar"
+          },
+          {
+            "name": "Angle",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 3.1,
+            "description": "Lifts the tongue. 0 rests it on the front bar"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different one for each number"},
+          {
+            "name": "Unevenness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Slightly wavy, from being forged by hand"
+          },
+          {
+            "name": "Hammer marks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Shallow, overlapping dents"
+          },
+          {
+            "name": "Edge wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Rubbed, softened edges"
+          },
+          {
+            "name": "Pitting",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Small rust pits. Hero only"
+          }
+        ],
+        "slots": ["Metal"],
+        "attributes": ["UVMap", "cavity", "wear"]
+      },
+      {"name": "Metal buckle", "kind": "object", "file": "Metal buckle.blend"}
+    ],
+    "ready_made": [
+      {
+        "file": "Metal buckle - Hero.blend",
+        "level": "Hero",
+        "items": [
+          {"name": "Belt buckle 34", "size": [0.0466, 0.0461, 0.0123]},
+          {"name": "Buckle 28", "size": [0.0422, 0.039, 0.0118]},
+          {"name": "Girth buckle 28", "size": [0.0407, 0.04, 0.0123]},
+          {"name": "Oval buckle 28", "size": [0.0482, 0.039, 0.0118]},
+          {"name": "Small buckle 16", "size": [0.0256, 0.0236, 0.0078]}
+        ]
+      },
+      {
+        "file": "Metal buckle - Standard.blend",
+        "level": "Standard",
+        "items": [
+          {"name": "Belt buckle 34", "size": [0.0464, 0.0459, 0.0122]},
+          {"name": "Buckle 28", "size": [0.0421, 0.0389, 0.0117]},
+          {"name": "Girth buckle 28", "size": [0.0405, 0.0399, 0.0122]},
+          {"name": "Oval buckle 28", "size": [0.0481, 0.0389, 0.0117]},
+          {"name": "Small buckle 16", "size": [0.0255, 0.0235, 0.0075]}
+        ]
+      },
+      {
+        "file": "Metal buckle - Background.blend",
+        "level": "Background",
+        "items": [
+          {"name": "Belt buckle 34", "size": [0.0429, 0.0458, 0.0078]},
+          {"name": "Buckle 28", "size": [0.0384, 0.0388, 0.0078]},
+          {"name": "Girth buckle 28", "size": [0.0369, 0.0398, 0.0083]},
+          {"name": "Oval buckle 28", "size": [0.0444, 0.0388, 0.0078]},
+          {"name": "Small buckle 16", "size": [0.0231, 0.0235, 0.0051]}
+        ]
+      }
+    ]
   }
 }
