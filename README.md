@@ -21,7 +21,7 @@ python3 asset-format/asset_tool.py fetch metal-buckle
 ```
 
 1. **For an adjustable one,** open `Metal buckle.blend`, or append the **Metal buckle** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
-2. **For a ready-made one,** append it from the Hero, Standard or Background file.
+2. **For a common size,** use the settings under [Common sizes](#common-sizes).
 3. Replace the placeholder material. The pictures here show [Forged iron](https://github.com/StoryUniverseStudio/forged-iron).
 
 Made and tested in Blender 5.3. Older versions haven't been tested.
@@ -45,8 +45,13 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Metal | The material |
 | Detail | Hero, Standard or Background |
 
+## Common sizes
 
-## Ready-made pieces
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "buckle-28:Hero"
+```
 
 | Piece | Size | For |
 |---|---|---|
@@ -56,17 +61,17 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Oval buckle 28 | For a 28 mm strap | A rounder look |
 | Girth buckle 28 | For a 28 mm strap | Heavy straps |
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Detail levels
 
 ![Hero, Standard and Background versions](images/detail-levels.jpg)
 
-| Level | File | Faces on Buckle 28 |
-|---|---|---|
-| Hero | `Metal buckle - Hero.blend` | 13,680 |
-| Standard | `Metal buckle - Standard.blend` | 1,068 |
-| Background | `Metal buckle - Background.blend` | 78 |
+| Level | Faces on Buckle 28 |
+||---|---|
+| Hero | 13,680 |
+| Standard | 1,068 |
+| Background | 78 |
 
 ![Close-up at Hero detail](images/close-up.jpg)
 
@@ -75,15 +80,11 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 - Two point attributes, from 0 to 1, are there for your materials to use: `wear` on rubbed edges and `cavity` in the pits.
 - The UV map is called `UVMap`. One unit is 1 metre.
 
-## Rebuilding it
+## Changing the design
 
-The scripts that make these files are in `source`. They need [Metal bar](https://github.com/StoryUniverseStudio/metal-bar) in a folder beside this one, which `python3 asset-format/asset_tool.py fetch metal-buckle --build` gets. So does the adjustable file, but the ready-made ones don't. From this folder, run:
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
-
-Notes for AI agents are in [AGENTS.md](AGENTS.md). The version, and exact versions of what it's built from, are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
+Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
 ## Textures
 
@@ -111,5 +112,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.2.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.1.0:** the adjustable file links to its part instead of holding a copy, so it needs its folder beside it. The shapes and settings are the same
 - **1.0.0:** first version

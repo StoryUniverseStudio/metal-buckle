@@ -1,17 +1,44 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "metal-buckle",
   "title": "Metal buckle",
   "description": "An adjustable forged buckle for Blender, for belts, saddles, harness and bags.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/metal-buckle",
   "tags": ["buckle", "hardware", "harness", "iron", "metalwork", "saddlery"],
   "thumbnail": "images/thumbnail.jpg",
   "blender": {"tested": "5.3"},
-  "dependencies": {"open": {"StoryUniverseStudio/metal-bar": "1.0.2"}, "build": {"StoryUniverseStudio/metal-bar": "1.0.2"}},
+  "dependencies": {"open": {"StoryUniverseStudio/metal-bar": "1.1.0"}},
+  "presets": [
+    {"id": "buckle-28", "name": "Buckle 28", "offer": {"kind": "node_group", "name": "Metal buckle"}, "settings": {"Seed": 1}},
+    {
+      "id": "small-buckle-16",
+      "name": "Small buckle 16",
+      "offer": {"kind": "node_group", "name": "Metal buckle"},
+      "settings": {"Seed": 2, "Strap width": 0.016, "Length": 0.019, "Bar width": 0.0028, "Tongue width": 0.0024, "Overhang": 0.0013}
+    },
+    {
+      "id": "belt-buckle-34",
+      "name": "Belt buckle 34",
+      "offer": {"kind": "node_group", "name": "Metal buckle"},
+      "settings": {"Seed": 3, "Strap width": 0.034, "Length": 0.036, "Bar width": 0.005, "Squareness": 1.0, "Flatness": 0.35}
+    },
+    {
+      "id": "oval-buckle-28",
+      "name": "Oval buckle 28",
+      "offer": {"kind": "node_group", "name": "Metal buckle"},
+      "settings": {"Seed": 4, "Squareness": 0.0, "Length": 0.038}
+    },
+    {
+      "id": "girth-buckle-28",
+      "name": "Girth buckle 28",
+      "offer": {"kind": "node_group", "name": "Metal buckle"},
+      "settings": {"Seed": 5, "Length": 0.03, "Bar width": 0.005, "Squareness": 0.8}
+    }
+  ],
   "interface": {
     "offers": [
       {
@@ -116,41 +143,7 @@
         "attributes": ["UVMap", "cavity", "wear"]
       },
       {"name": "Metal buckle", "kind": "object", "file": "Metal buckle.blend"}
-    ],
-    "ready_made": [
-      {
-        "file": "Metal buckle - Hero.blend",
-        "level": "Hero",
-        "items": [
-          {"name": "Belt buckle 34", "size": [0.0466, 0.0461, 0.0123]},
-          {"name": "Buckle 28", "size": [0.0422, 0.039, 0.0118]},
-          {"name": "Girth buckle 28", "size": [0.0407, 0.04, 0.0123]},
-          {"name": "Oval buckle 28", "size": [0.0482, 0.039, 0.0118]},
-          {"name": "Small buckle 16", "size": [0.0256, 0.0236, 0.0078]}
-        ]
-      },
-      {
-        "file": "Metal buckle - Standard.blend",
-        "level": "Standard",
-        "items": [
-          {"name": "Belt buckle 34", "size": [0.0464, 0.0459, 0.0122]},
-          {"name": "Buckle 28", "size": [0.0421, 0.0389, 0.0117]},
-          {"name": "Girth buckle 28", "size": [0.0405, 0.0399, 0.0122]},
-          {"name": "Oval buckle 28", "size": [0.0481, 0.0389, 0.0117]},
-          {"name": "Small buckle 16", "size": [0.0255, 0.0235, 0.0075]}
-        ]
-      },
-      {
-        "file": "Metal buckle - Background.blend",
-        "level": "Background",
-        "items": [
-          {"name": "Belt buckle 34", "size": [0.0429, 0.0458, 0.0078]},
-          {"name": "Buckle 28", "size": [0.0384, 0.0388, 0.0078]},
-          {"name": "Girth buckle 28", "size": [0.0369, 0.0398, 0.0083]},
-          {"name": "Oval buckle 28", "size": [0.0444, 0.0388, 0.0078]},
-          {"name": "Small buckle 16", "size": [0.0231, 0.0235, 0.0051]}
-        ]
-      }
     ]
-  }
+  },
+  "movement": [{"offer": {"kind": "node_group", "name": "Metal buckle"}, "setting": "Angle", "kind": "turn", "about": "The tongue"}]
 }
